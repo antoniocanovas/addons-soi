@@ -110,7 +110,7 @@
                                     FECHA: <strong><span  t-field="o.x_fecha_presupuesto"/></strong></p>-->
                                     Vídeo <strong/><br/>
                                     <!--Modo de pago: <strong><span  t-field="o.payment_mode_id"/></strong><br/>-->
-                                    Iluminación <strong/><br/>
+                                    Iluminació <strong/><br/>
                                 </p>
                             </div>
                         </div>
