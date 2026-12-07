@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+    Cabecera del layout estándar (web.external_layout_standard).
+    Las facturas y presupuestos se imprimen sobre un membrete PDF
+    (report_qweb_pdf_watermark) que ya contiene el logo y los datos de la
+    empresa, por lo que en la cabecera solo se pinta el lema, a la derecha.
+
+    Se mantienen los nodos div.d-flex.justify-content-between y
+    div[@name='company_address'] porque otras vistas los usan como ancla
+    (p.ej. account_edi_ubl_cii.layout_invoices_generated_by_odoo).
+    Sin float: en v19 el body de la cabecera es overflow-hidden y lo recortaría.
+-->
+<odoo>
+    <template id="external_layout_standard_inh_qweb" inherit_id="web.external_layout_standard" priority="99">
+        <xpath expr="//div[starts-with(@t-attf-class, 'header ')]/div[hasclass('d-flex', 'justify-content-between')]" position="replace">
+            <div class="d-flex justify-content-between pt-4">
+                <div/>
+                <div style="font-size:14px;font-family:montserrat;line-height:18px;text-align:center;">
+                    <div>Pantallas LED</div>
+                    <div>Audio</div>
+                    <div>Vídeo</div>
+                    <div>Iluminació</div>
+                </div>
+            </div>
+        </xpath>
+        <xpath expr="//div[@name='company_address']" position="attributes">
+            <attribute name="t-if">False</attribute>
+        </xpath>
+        <!-- Sin título no se pinta el h2 vacío (la factura lo saca en su propio bloque) -->
+        <xpath expr="//h2[@t-out='layout_document_title']" position="attributes">
+            <attribute name="t-if">layout_document_title</attribute>
+        </xpath>
+    </template>
+</odoo>
